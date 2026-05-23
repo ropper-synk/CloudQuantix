@@ -1,0 +1,1 @@
+const { initializeDatabase } = require('./lib/database'); async function run(){ await initializeDatabase(); const pool = await require('./lib/database').getPool(); const [rows] = await pool.query('SHOW CREATE TABLE invoices'); console.log(rows[0]['Create Table']); process.exit(); } run();
